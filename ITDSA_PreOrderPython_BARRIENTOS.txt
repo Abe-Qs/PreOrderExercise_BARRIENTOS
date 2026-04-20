@@ -1,0 +1,36 @@
+class Node:
+    def __init__(self, v):
+        self.data = v
+        self.left = None
+        self.right = None
+
+def preOrder(node, res):
+    if node is None:
+        return
+
+    res.append(node.data)
+
+    preOrder(node.left, res)
+
+    preOrder(node.right, res)
+
+if __name__ == '__main__':
+    root = Node(input("Enter a number: "))
+    root.left = Node(input("Enter a number: "))
+    root.right = Node(input("Enter a number: "))
+    root.left.left = Node(input("Enter a number: "))
+    root.left.right = Node(input("Enter a number: "))
+    root.right.right = Node(input("Enter a number: "))
+    
+    res = []
+    preOrder(root, res)
+    
+    print("\nIterations: ")
+    for node in res:
+        for i in node:
+            print(i)
+            print(node, end=' ')
+            
+    print("\n\nPreorder traversal of binary tree is: ")
+    for node in res:
+        print(node, end=' ')
